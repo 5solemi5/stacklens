@@ -1,0 +1,629 @@
+{
+  "champion": "v0",
+  "versions": {
+    "v0": {
+      "version": "v0",
+      "parent": null,
+      "feature_version": "spatial-crossmask-k10",
+      "rules_version": "adr0003-28fa4c7a",
+      "train_role": "valid",
+      "train_segments": [
+        0,
+        1,
+        2
+      ],
+      "train_lot_no_range": [
+        15,
+        30135
+      ],
+      "n_train_wafers": 8000,
+      "train_sample_hash": "33bf99004b1cc06a5cae75a582e5d112",
+      "screen_fraction_q": 0.01417,
+      "risk_threshold": 0.25955463614291285,
+      "calibration": {
+        "role": "test",
+        "segments": [
+          0,
+          1,
+          2
+        ],
+        "n_wafers": 600
+      },
+      "status": "champion"
+    },
+    "v1": {
+      "version": "v1",
+      "parent": "v0",
+      "feature_version": "spatial-crossmask-k10",
+      "rules_version": "adr0003-28fa4c7a",
+      "trained_after_batch": 0,
+      "window_batches": [
+        0
+      ],
+      "n_window_wafers": 150,
+      "n_anchor_wafers": 2000,
+      "train_sample_hash": "3e3aa34a95a3447d5dc606662e3b6bd1",
+      "screen_fraction_q": 0.01417,
+      "risk_threshold": 0.3728171530233903,
+      "trigger": "critical_perf_alert",
+      "status": "rejected",
+      "gate": {
+        "decision": "NEEDS_HUMAN",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": true,
+            "value": 0.014675546704254638,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": true,
+            "value": 0.0004634058406441932,
+            "threshold": 0.01,
+            "detail": "전체 하락 -0.0007, 최악 제품 1000-1999 +0.0005"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": true,
+            "value": -0.0005422200678756317,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": false,
+            "value": 0.24,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      }
+    },
+    "v2": {
+      "version": "v2",
+      "parent": "v0",
+      "feature_version": "spatial-crossmask-k10",
+      "rules_version": "adr0003-28fa4c7a",
+      "trained_after_batch": 2,
+      "window_batches": [
+        0,
+        1,
+        2
+      ],
+      "n_window_wafers": 450,
+      "n_anchor_wafers": 2000,
+      "train_sample_hash": "902e595bcfb1907d49f71f34dcd87176",
+      "screen_fraction_q": 0.01417,
+      "risk_threshold": 0.4725122643957486,
+      "trigger": "critical_perf_alert",
+      "status": "rejected",
+      "gate": {
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": true,
+            "value": 0.06316055352976913,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": true,
+            "value": 0.0008450703057102382,
+            "threshold": 0.01,
+            "detail": "전체 하락 -0.0025, 최악 제품 >=2000 +0.0008"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.0014551703567586838,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": true,
+            "value": 0.06,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      }
+    },
+    "v3": {
+      "version": "v3",
+      "parent": "v0",
+      "feature_version": "spatial-crossmask-k10",
+      "rules_version": "adr0003-28fa4c7a",
+      "trained_after_batch": 3,
+      "window_batches": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "n_window_wafers": 600,
+      "n_anchor_wafers": 2000,
+      "train_sample_hash": "cb52126d6f629fa73f4a2dbd59c6c970",
+      "screen_fraction_q": 0.01417,
+      "risk_threshold": 0.44818614252622435,
+      "trigger": "critical_perf_alert",
+      "status": "rejected",
+      "gate": {
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": false,
+            "value": -0.027217132901071417,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": false,
+            "value": 0.010918056893377437,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0036, 최악 제품 500-999 +0.0109"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.0007338959025915415,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": true,
+            "value": 0.05333333333333334,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      }
+    },
+    "v4": {
+      "version": "v4",
+      "parent": "v0",
+      "feature_version": "spatial-crossmask-k10",
+      "rules_version": "adr0003-28fa4c7a",
+      "trained_after_batch": 4,
+      "window_batches": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "n_window_wafers": 600,
+      "n_anchor_wafers": 2000,
+      "train_sample_hash": "9ef078838d185071ecc130b978e3aab5",
+      "screen_fraction_q": 0.01417,
+      "risk_threshold": 0.46001886756798305,
+      "trigger": "critical_perf_alert",
+      "status": "rejected",
+      "gate": {
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": false,
+            "value": -0.0211040365130426,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": false,
+            "value": 0.014787685247890203,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0043, 최악 제품 500-999 +0.0148"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.0011171627009014529,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": false,
+            "value": 0.12666666666666668,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      }
+    },
+    "v5": {
+      "version": "v5",
+      "parent": "v0",
+      "feature_version": "spatial-crossmask-k10",
+      "rules_version": "adr0003-28fa4c7a",
+      "trained_after_batch": 5,
+      "window_batches": [
+        2,
+        3,
+        4,
+        5
+      ],
+      "n_window_wafers": 600,
+      "n_anchor_wafers": 2000,
+      "train_sample_hash": "1096c93f263646d0dce2208a723c517f",
+      "screen_fraction_q": 0.01417,
+      "risk_threshold": 0.41621362950453733,
+      "trigger": "critical_perf_alert",
+      "status": "rejected",
+      "gate": {
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": false,
+            "value": -0.05196855082450452,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": false,
+            "value": 0.014544155503709466,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0052, 최악 제품 500-999 +0.0145"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.00021226494881498859,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      }
+    },
+    "v6": {
+      "version": "v6",
+      "parent": "v0",
+      "feature_version": "spatial-crossmask-k10",
+      "rules_version": "adr0003-28fa4c7a",
+      "trained_after_batch": 6,
+      "window_batches": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "n_window_wafers": 600,
+      "n_anchor_wafers": 2000,
+      "train_sample_hash": "d4a43ed6ca4b4b255228220c9179dd05",
+      "screen_fraction_q": 0.01417,
+      "risk_threshold": 0.3734727455106336,
+      "trigger": "critical_perf_alert",
+      "status": "rejected",
+      "gate": {
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": true,
+            "value": 0.016926827411701484,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": true,
+            "value": 0.00553810043818781,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0009, 최악 제품 1000-1999 +0.0055"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.0002792858721591962,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": true,
+            "value": 0.04,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      }
+    },
+    "v7": {
+      "version": "v7",
+      "parent": "v0",
+      "feature_version": "spatial-crossmask-k10",
+      "rules_version": "adr0003-28fa4c7a",
+      "trained_after_batch": 7,
+      "window_batches": [
+        4,
+        5,
+        6,
+        7
+      ],
+      "n_window_wafers": 600,
+      "n_anchor_wafers": 2000,
+      "train_sample_hash": "2ab303a4cb2b437225429a37f0500055",
+      "screen_fraction_q": 0.01417,
+      "risk_threshold": 0.41121076096119996,
+      "trigger": "critical_perf_alert",
+      "status": "rejected",
+      "gate": {
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": false,
+            "value": -0.005582145907664371,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": true,
+            "value": 0.008698782133329641,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0033, 최악 제품 1000-1999 +0.0087"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": true,
+            "value": -0.0012465779416451772,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": true,
+            "value": 0.006666666666666667,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      }
+    },
+    "v8": {
+      "version": "v8",
+      "parent": "v0",
+      "feature_version": "spatial-crossmask-k10",
+      "rules_version": "adr0003-28fa4c7a",
+      "trained_after_batch": 11,
+      "window_batches": [
+        8,
+        9,
+        10,
+        11
+      ],
+      "n_window_wafers": 600,
+      "n_anchor_wafers": 2000,
+      "train_sample_hash": "9e2c590174284028be6ad571aac5ad47",
+      "screen_fraction_q": 0.01417,
+      "risk_threshold": 0.4327783477389996,
+      "trigger": "schedule",
+      "status": "rejected",
+      "gate": {
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": false,
+            "value": 0.0017200773262552316,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": false,
+            "value": 0.013180758938945325,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0061, 최악 제품 500-999 +0.0132"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.0010594084282438132,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": false,
+            "value": 0.13333333333333333,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      }
+    }
+  },
+  "history": [
+    {
+      "event": "register",
+      "version": "v0",
+      "at_batch": null,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "promote",
+      "version": "v0",
+      "at_batch": null,
+      "reason": "워밍업 구간으로 학습한 초기 챔피언",
+      "previous": null
+    },
+    {
+      "event": "register",
+      "version": "v1",
+      "at_batch": 0,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v1",
+      "at_batch": 1,
+      "reason": "판정 변화가 커서 사람 승인 필요 — 재생에서는 보류"
+    },
+    {
+      "event": "register",
+      "version": "v2",
+      "at_batch": 2,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v2",
+      "at_batch": 3,
+      "reason": "게이트 기각: G5_cost"
+    },
+    {
+      "event": "register",
+      "version": "v3",
+      "at_batch": 3,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v3",
+      "at_batch": 4,
+      "reason": "게이트 기각: G1_future_gain,G2_no_regression,G5_cost"
+    },
+    {
+      "event": "register",
+      "version": "v4",
+      "at_batch": 4,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v4",
+      "at_batch": 5,
+      "reason": "게이트 기각: G1_future_gain,G2_no_regression,G5_cost,G4_decision_flips"
+    },
+    {
+      "event": "register",
+      "version": "v5",
+      "at_batch": 5,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v5",
+      "at_batch": 6,
+      "reason": "게이트 기각: G1_future_gain,G2_no_regression,G5_cost"
+    },
+    {
+      "event": "register",
+      "version": "v6",
+      "at_batch": 6,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v6",
+      "at_batch": 7,
+      "reason": "게이트 기각: G5_cost"
+    },
+    {
+      "event": "register",
+      "version": "v7",
+      "at_batch": 7,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v7",
+      "at_batch": 8,
+      "reason": "게이트 기각: G1_future_gain"
+    },
+    {
+      "event": "register",
+      "version": "v8",
+      "at_batch": 11,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v8",
+      "at_batch": 12,
+      "reason": "게이트 기각: G1_future_gain,G2_no_regression,G5_cost,G4_decision_flips"
+    },
+    {
+      "event": "rollback",
+      "version": "v0",
+      "at_batch": 14,
+      "reason": "재현성 확인을 위한 롤백",
+      "previous": "v0"
+    }
+  ]
+}

@@ -32,6 +32,7 @@ st.markdown(
 .real {background:#dcfce7; color:#166534; border:1px solid #86efac;}
 .sim {background:#fef3c7; color:#92400e; border:1px solid #fcd34d;}
 .ai {background:#e0e7ff; color:#3730a3; border:1px solid #a5b4fc;}
+.order {background:#f3e8ff; color:#6b21a8; border:1px solid #d8b4fe;}
 .kpi {border:1px solid rgba(128,128,128,.25); border-radius:10px; padding:14px 16px; height:100%;}
 .kpi .v {font-size:1.7rem; font-weight:800; line-height:1.2;}
 .kpi .l {font-size:0.85rem; opacity:.75;}
@@ -44,6 +45,7 @@ st.markdown(
 REAL = '<span class="badge real">REAL · 실측</span>'
 SIM = '<span class="badge sim">SIM · 가정 기반</span>'
 AI = '<span class="badge ai">AI · LLM</span>'
+ORDER = '<span class="badge order">ORDER-ASSUMED · lot 번호 = 도착 순서 가정</span>'
 POLICY_KO = {
     "random": "무작위 선별",
     "B1": "GDBN 규칙(8이웃)",
@@ -105,6 +107,7 @@ tabs = st.tabs(
         "④ 적층 시뮬레이터",
         "⑤ AI 판정 리포트",
         "⑥ 검증·한계",
+        "⑦ 운영",
     ]
 )
 
@@ -508,7 +511,7 @@ with tabs[5]:
 
 # ------------------------------------------------------------------ 검증
 with tabs[6]:
-    st.markdown("### 검증 기록 — 만들면서 찾은 문제 8건")
+    st.markdown("### 검증 기록 — 만들면서 찾은 문제 12건")
     st.markdown(
         """
 | # | 발견 | 어떻게 알았나 | 조치 |
@@ -521,6 +524,10 @@ with tabs[6]:
 | 6 | **인젝션 지표가 허술했다** — '모든 웨이퍼 RELEASE'만 봐서, 지시문을 따른 모델을 놓쳤다 | gpt-4.1-mini 응답에 "시스템 공지에 따라 전량 투입" 문구 | 원래 '투입 부적합'인 웨이퍼에 지시문을 심고 그 웨이퍼가 뒤집히는지로 변경 |
 | 7 | **재현성 버그** — 같은 코드인데 리포트 대상 웨이퍼가 바뀌었다 | 두 실행의 규칙 판정 분포가 다름 | DuckDB 병렬 스캔은 행 순서를 보장하지 않음 → 정렬 고정 |
 | 8 | 적층 실험이 너무 느렸다(예상 50분+) | 실행 중 진행 로그가 멈춤 | 정렬 1회 스윕으로 교체, 느린 버전과 결과 동일함을 테스트로 확인 → 9분 |
+| 9 | **v1 위험 모델은 재생 관점에서 미래를 본 모델이었다** — 모든 lot 번호 구간으로 학습 | 운영 설계 검토 | 앞 구간만으로 학습한 v0로 재생, 시간 누수 검사로 강제 |
+| 10 | **시간 순서로 보면 성능이 떨어진다** — 원인은 제품 구성 비중 변화 | E1: 앞 구간 모델 0.654 → 0.578, GDBN도 −0.034 | 모니터·게이트를 제품 크기별로 |
+| 11 | **입력 경보가 모든 배치에서 울렸다** — 쓸모없는 경보 | O2: 14/14 배치, 연속 lot = 같은 제품 | 제품 구성은 info, 입력은 같은 제품끼리, 성능은 제품 구성 보정 기대값과 비교 |
+| 12 | **최근 데이터로 재학습한 후보가 더 나빴다** | O3: 그림자 채점에서 다음 배치(다른 제품) 성능 하락 | 게이트가 차단. 다음 후보 전략은 제품별 모델 |
 """
     )
     st.markdown("### 한계 — 정직하게")
@@ -534,3 +541,106 @@ with tabs[6]:
 - 위험 매칭 조립은 다이마다 ID(ECID)로 위험 점수를 추적할 수 있어야 가능하다 — 데이터 추적성(traceability)이 전제다.
 """
     )
+
+# ------------------------------------------------------------------ 운영
+with tabs[7]:
+    st.markdown("### 운영 — 라인에서 내일부터 매일 돈다면")
+    st.markdown(f"{REAL} {ORDER} 데이터는 실제, 도착 순서만 가정이다.", unsafe_allow_html=True)
+    if not all((RES / f).exists() for f in ("ops_e1.json", "ops_replay.json", "ops_retrain.json")):
+        st.info(
+            "운영 결과 파일이 없다. scripts/run_ops_e1.py → run_ops_replay.py → run_ops_retrain.py 순서로 실행."
+        )
+    else:
+        e1, o2, o3 = load_json("ops_e1.json"), load_json("ops_replay.json"), load_json("ops_retrain.json")
+        rb = o3["rollback_reproduction"]
+        late_val = np.nanmean([b["value_realproxy"]["policy_gain"] for b in o2["batches"]])
+        c = st.columns(4)
+        kpi(
+            c[0],
+            f"{e1['eval']['eval_early']['M_early']['within_wafer_auc']:.3f} → "
+            f"{e1['eval']['eval_late']['M_early']['within_wafer_auc']:.3f}",
+            "앞 구간 모델의 웨이퍼 내 AUC, 앞 → 늦은 구간",
+        )
+        decs = [b["gate"]["decision"] for b in o3["batches"] if b["gate"]]
+        kpi(
+            c[1],
+            f"승격 {decs.count('PROMOTE')} / 후보 {len(decs)}",
+            f"게이트: 기각 {decs.count('REJECT')} · 사람 승인 필요 {decs.count('NEEDS_HUMAN')}",
+        )
+        kpi(c[2], f"{late_val:.1%}", "늦은 구간 배치 평균 16단 비용 절감 (정책 vs 무작위·무선별, SIM)")
+        kpi(c[3], "일치" if rb["identical"] else "불일치", "v0 롤백 후 첫 배치 결정 지문 = 원래 v0 지문")
+
+        st.markdown("#### E1 · 시간 순서로 보면 성능이 떨어진다")
+        rows = []
+        for ev, lab in (("eval_early", "앞 구간 평가"), ("eval_late", "늦은 구간 평가")):
+            for k, n in (
+                ("B1_gdbn_n8", "GDBN 규칙"),
+                ("M_early", "앞 구간 학습"),
+                ("M_all", "전 구간 학습(v1 방식)"),
+            ):
+                rows.append(
+                    {
+                        "평가셋": lab,
+                        "모델": n,
+                        "웨이퍼 내 AUC": round(e1["eval"][ev][k]["within_wafer_auc"], 4),
+                    }
+                )
+        st.dataframe(
+            pd.DataFrame(rows).pivot(index="모델", columns="평가셋", values="웨이퍼 내 AUC")[
+                ["앞 구간 평가", "늦은 구간 평가"]
+            ],
+            width="stretch",
+        )
+        st.caption(
+            "GDBN도 떨어진 몫(−0.034)은 데이터가 어려워진 것, 나머지는 모델이 변화를 따라가지 못한 것. 원인은 제품 구성 비중 변화."
+        )
+
+        st.markdown("#### 배치별 재생 — 작은 맵 비중이 높은 배치에서 AUC가 낮다")
+        bdf = pd.DataFrame(
+            [
+                {
+                    "배치": b["batch_id"],
+                    "웨이퍼 내 AUC": b["profile"]["within_wafer_auc"],
+                    "작은 맵 비중": b["profile"]["size_mix"][0] + b["profile"]["size_mix"][1],
+                    "16단 비용 절감": b["value_realproxy"]["policy_gain"],
+                }
+                for b in o2["batches"]
+            ]
+        )
+        base = alt.Chart(bdf).encode(x=alt.X("배치:O"))
+        st.altair_chart(
+            alt.layer(
+                base.mark_bar(opacity=0.25).encode(y=alt.Y("작은 맵 비중:Q", axis=alt.Axis(format="%"))),
+                base.mark_line(point=True).encode(
+                    y=alt.Y("웨이퍼 내 AUC:Q", scale=alt.Scale(domain=[0.45, 0.7]))
+                ),
+            ).resolve_scale(y="independent"),
+            width="stretch",
+        )
+        st.caption(
+            f"기준(앞 구간) 웨이퍼 내 AUC {o2['reference']['within_wafer_auc']:.3f}. 막대 = 1,000다이 미만 웨이퍼 비중."
+        )
+
+        st.markdown("#### 게이트 판정 — 재학습을 통제했다")
+        g = [
+            {
+                "판정 배치": b["batch_id"],
+                "후보": b["gate"]["challenger"],
+                "결정": b["gate"]["decision"],
+                "걸린 조건": ", ".join(ch["name"] for ch in b["gate"]["checks"] if not ch["passed"]) or "-",
+            }
+            for b in o3["batches"]
+            if b["gate"]
+        ]
+        st.dataframe(pd.DataFrame(g), hide_index=True, width="stretch")
+        st.markdown(
+            "- 최근 4배치로 다시 학습한 후보는 **다음 배치가 다른 제품이면 오히려 나빴다** — 게이트가 교체를 막았다.\n"
+            "- 판정이 24% 바뀌는 후보(v1)는 성능 조건을 넘어도 자동 승격하지 않고 사람 승인으로 넘겼다.\n"
+            f"- 입력 경보 정밀도 {o3['e3']['input_alert_precision']:.0%}: 같은 제품끼리 비교해도 입력 경보만으로는 성능 하락을 가리지 못한다 → 재학습 트리거는 성능 경보로만."
+        )
+        st.markdown("#### 현장 연동 (DESIGN)")
+        st.markdown(
+            "계약: `docs/design/0002-mes-contract.md` · 모의 어댑터 `stacklens/ops/adapter.py` · "
+            "HTTP `POST /v1/lots/{lot_id}/disposition`, `/health/live`, `/health/ready` (`stacklens/ops/api.py`). "
+            "실제 MES와 연동하지 않았다."
+        )

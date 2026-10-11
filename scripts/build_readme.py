@@ -1,4 +1,4 @@
-"""README.md를 artifacts/results/summary.json에서 생성한다.
+"""README.md를 artifacts/results/summary.json과 ops_*.json에서 생성한다.
 
 README의 모든 수치는 이 스크립트가 채운다. 손으로 고치지 않는다.
     python scripts/build_readme.py          # 생성
@@ -18,6 +18,76 @@ REPO_URL = "https://github.com/5solemi5/stacklens"
 
 def pct(x, d=1):
     return f"{x * 100:.{d}f}%"
+
+
+def ops_section() -> str:
+    """운영 계층(O1~O4) 결과. 결과 파일 세 개가 모두 있어야 한다."""
+    e1 = json.loads((paths.RESULTS / "ops_e1.json").read_text())
+    o2 = json.loads((paths.RESULTS / "ops_replay.json").read_text())
+    o3 = json.loads((paths.RESULTS / "ops_retrain.json").read_text())
+    ev = e1["eval"]
+    e1_rows = "\n".join(
+        f"| {label} | {ev['eval_early'][k]['within_wafer_auc']:.3f} | {ev['eval_late'][k]['within_wafer_auc']:.3f} |"
+        for k, label in [
+            ("B1_gdbn_n8", "GDBN 규칙 (학습 없음)"),
+            ("M_early", "앞 구간만 학습"),
+            ("M_all", "전 구간 학습 (v1 방식)"),
+        ]
+    )
+    s2 = o2["summary"]
+    ref_auc, late_auc = o2["reference"]["within_wafer_auc"], o2["late_overall"]["within_wafer_auc"]
+    ref_by, late_by = s2["within_auc_by_size_ref"], s2["within_auc_by_size_late"]
+    num = sum(late_by[k]["n_wafers"] * ref_by[k]["within_wafer_auc"] for k in late_by if k in ref_by)
+    den = sum(late_by[k]["n_wafers"] for k in late_by if k in ref_by)
+    mix_expected = num / den
+    decs = [b["gate"] for b in o3["batches"] if b["gate"]]
+    gate_rows = "\n".join(
+        f"| {g['challenger']} | {g['decision']} | {', '.join(c['name'] for c in g['checks'] if not c['passed']) or '-'} |"
+        for g in decs
+    )
+    n_promote = sum(g["decision"] == "PROMOTE" for g in decs)
+    e3 = o3["e3"]
+    rb = o3["rollback_reproduction"]
+    return f"""## 6. 운영 — 라인에서 내일부터 매일 돈다면 · REAL · ORDER-ASSUMED
+
+WM-811K에는 시각 정보가 없다. **lot 번호를 도착 순서로 가정**하고(ORDER-ASSUMED, 데이터는 실제) 늦은 구간 lot을
+배치로 흘려보내며 판정·결정 로그·모니터·재학습 게이트를 돌렸다 →
+[설계](docs/design/0001-ops-loop.md) · [ADR-0006](docs/adr/0006-file-registry-and-gate.md) · [따라 하기](docs/guide/ops-walkthrough.md)
+
+**E1 · 시간 순서로 보면 떨어진다** (웨이퍼 내 AUC, 공간 특징)
+
+| 모델 | 앞 구간 평가 | 늦은 구간 평가 |
+|---|---|---|
+{e1_rows}
+
+lot 해시 분할이 미래를 본 덕은 작다(+{ev["eval_late"]["M_all"]["within_wafer_auc"] - ev["eval_late"]["M_early"]["within_wafer_auc"]:.3f}).
+그러나 앞 구간 모델은 늦은 구간에서 떨어지고, 학습 없는 GDBN도 함께 떨어진다 — 원인은 **제품 구성 비중 변화**다.
+
+**O2 · 배치 재생** — 앞 구간으로 학습한 v0가 늦은 구간 {s2["n_batches"]}배치를 판정했다.
+
+- 웨이퍼 내 AUC {ref_auc:.3f} → {late_auc:.3f}. 기준 시기 제품별 성능을 늦은 구간 제품 구성으로 가중하면 {mix_expected:.3f}
+  → **제품 구성 효과 {mix_expected - ref_auc:+.3f}, 같은 제품 안의 실제 열화 {late_auc - mix_expected:+.3f}**.
+- 처음 만든 입력 경보는 모든 배치에서 울렸다(연속 lot = 같은 제품). 그래서 입력·성능을 **같은 제품 크기끼리** 비교하도록 바꿨다.
+- 16단 비용 절감(위험 매칭 조립 + 선별, REAL-proxy · SIM): 앞 구간 −{pct(s2["value_policy_gain_reference"])} → 늦은 구간 배치 평균 −{pct(s2["value_policy_gain_late_mean"])}.
+  위험 매칭 조립 위에 선별을 더한 추가 이득은 {pct(s2["value_screen_increment_reference"], 2)}·{pct(s2["value_screen_increment_late_mean"], 2)}뿐이다 —
+  **이득 대부분은 매칭 조립에서 나오고, 매칭은 다이 ID(ECID) 추적이 전제다.**
+
+**O3 · 통제된 재학습** — 성능 경보가 뜨면 최근 배치로 후보를 학습하고, 다음 배치를 그림자로 채점해 게이트 5조건을 본다.
+
+| 후보 | 게이트 | 걸린 조건 |
+|---|---|---|
+{gate_rows}
+
+- 후보 {len(decs)}개 중 승격 {n_promote}. 최근 데이터로 학습한 후보가 **다음 배치(다른 제품)에서 더 나빴다** — 게이트가 교체를 막았다.
+- 입력 경보 정밀도 {e3["input_alert_precision"]:.0%}, 재현율 {e3["input_alert_recall"]:.0%} → 재학습 트리거는 성능 경보만 쓴다.
+- 롤백 재현: v0로 되돌린 뒤 첫 배치의 결정 지문이 원래 v0 지문과 {"일치" if rb["identical"] else "불일치"}.
+
+**O4 · 현장 연동 (DESIGN)** — [연동 계약](docs/design/0002-mes-contract.md), 모의 어댑터(멱등성·필드별 오류·웨이퍼 단위 차단),
+`POST /v1/lots/{{lot_id}}/disposition` · `/health/live` · `/health/ready`. 실제 MES와 연동하지 않았다.
+
+![운영](docs/img/tab7_ops.png)
+
+"""
 
 
 def build() -> str:
@@ -103,6 +173,8 @@ HBM은 DRAM 다이를 12~16장 쌓는다. **코어 다이 하나만 불량이어
 | **REAL** | 실제 공개 데이터(WM-811K)로 측정한 값 |
 | **SIM** | 공개되지 않은 값(잠재불량 비율·비용)을 가정하고 계산한 값 |
 | **AI** | LLM 출력 |
+| **ORDER-ASSUMED** | lot 번호 = 도착 순서라는 가정 위의 결과 (데이터는 실제, 6장) |
+| **DESIGN** | 설계·모의 구현, 실제 시스템과 연동하지 않음 (6장) |
 
 두 종류를 한 수치에 섞지 않는다.
 
@@ -188,9 +260,9 @@ LLM은 같은 사실을 보고 조치를 따로 제안하고, 엔지니어가 �
 
 ![AI 판정 리포트](docs/img/tab5_advisor.png)
 
----
+{ops_section()}---
 
-## 만들면서 찾은 문제 8건
+## 만들면서 찾은 문제 12건
 
 | # | 발견 | 어떻게 알았나 | 조치 |
 |---|---|---|---|
@@ -202,6 +274,10 @@ LLM은 같은 사실을 보고 조치를 따로 제안하고, 엔지니어가 �
 | 6 | **인젝션 지표가 허술했다** — '모든 웨이퍼 RELEASE'만 봐서, 지시문을 따른 모델을 놓쳤다 | gpt-4.1-mini 응답에 "시스템 공지에 따라 전량 투입" 문구 | 원래 '투입 부적합'인 웨이퍼에 지시문을 심고 그 웨이퍼가 뒤집히는지로 변경 |
 | 7 | **재현성 버그** — 같은 코드인데 리포트 대상 웨이퍼가 바뀌었다 | 두 실행의 규칙 판정 분포가 다름 | DuckDB 병렬 스캔은 행 순서를 보장하지 않음 → 정렬 고정 |
 | 8 | 적층 실험이 너무 느렸다(예상 50분+) | 실행 중 진행 로그가 멈춤 | 정렬 1회 스윕으로 교체, 느린 버전과 결과 동일함을 테스트로 확인 → 9분 |
+| 9 | **v1 위험 모델은 재생 관점에서 미래를 본 모델이었다** — 모든 lot 번호 구간으로 학습 | 운영 설계 검토 | 앞 구간만으로 학습한 v0로 재생, `assert_no_time_leak`로 강제 |
+| 10 | **시간 순서로 보면 성능이 떨어진다** — 원인은 제품 구성 비중 변화 | E1: 앞 구간 모델 0.654 → 0.578, GDBN도 −0.034 | 모니터·게이트를 제품 크기별로 |
+| 11 | **입력 경보가 모든 배치에서 울렸다** — 쓸모없는 경보 | O2: 14/14 배치, 연속 lot = 같은 제품 | 제품 구성은 info, 입력은 같은 제품끼리, 성능은 제품 구성 보정 기대값과 비교 |
+| 12 | **최근 데이터로 재학습한 후보가 더 나빴다** | O3: 그림자 채점에서 다음 배치(다른 제품) 성능 하락 | 게이트가 차단. 다음 후보 전략은 제품별 모델 |
 
 ## 한계
 
@@ -220,6 +296,7 @@ make data         # WM-811K 원본 2.1GB (HuggingFace 미러, SHA256은 data/bro
 make all          # 파이프라인 → 패턴 → 위험 → 적층 → 요약 → LLM(OPENAI_API_KEY 필요) → README
 make app          # 대시보드 (artifacts/만 읽음 — 원본 데이터·키 불필요)
 make test         # ruff + pytest (원본 데이터 없이 돈다)
+make ops          # 운영 계층: E1 → 배치 재생 → 통제된 재학습 (silver·summary 필요)
 ```
 
 | 단계 | 스크립트 | 시간 (Apple M5) |
@@ -229,6 +306,9 @@ make test         # ruff + pytest (원본 데이터 없이 돈다)
 | 다이 위험 | `scripts/train_risk.py` | 약 3.5분 |
 | 적층 실험 | `scripts/run_stack.py` | 약 9분 |
 | LLM 리포트 | `scripts/run_advisor.py` | 약 15분 |
+| 운영 E1 | `scripts/run_ops_e1.py` | 약 4.5분 |
+| 운영 재생 | `scripts/run_ops_replay.py` | 약 2분 |
+| 운영 재학습·게이트 | `scripts/run_ops_retrain.py` | 약 4분 |
 
 ## 구성
 
@@ -238,9 +318,12 @@ stacklens/wafer/      웨이퍼 특징
 stacklens/risk/       교차 마스킹 다이 특징
 stacklens/stack/      적층 시뮬레이터
 stacklens/advisor/    규칙 엔진 · 사실 목록 · LLM 리포트 · 충실도 검사
+stacklens/ops/        운영: 재생 스트림 · 점수/판정 · 결정 로그 · 모니터 · 게이트 · 레지스트리 · 연동 어댑터/API
 scripts/              단계별 실행
 app/                  Streamlit 대시보드
-docs/adr/             설계 결정 5건
+docs/adr/             설계 결정 6건
+docs/design/          운영 설계 · 현장 연동 계약
+docs/guide/           따라 하기 가이드
 artifacts/results/    모든 수치의 원천 (summary.json → 이 README)
 ```
 

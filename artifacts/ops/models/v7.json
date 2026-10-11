@@ -1,0 +1,19 @@
+{
+  "version": "v7",
+  "parent": "v0",
+  "feature_version": "spatial-crossmask-k10",
+  "rules_version": "adr0003-28fa4c7a",
+  "trained_after_batch": 7,
+  "window_batches": [
+    4,
+    5,
+    6,
+    7
+  ],
+  "n_window_wafers": 600,
+  "n_anchor_wafers": 2000,
+  "train_sample_hash": "2ab303a4cb2b437225429a37f0500055",
+  "screen_fraction_q": 0.01417,
+  "risk_threshold": 0.41121076096119996,
+  "trigger": "critical_perf_alert"
+}
