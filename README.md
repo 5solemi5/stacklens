@@ -1,4 +1,8 @@
-# StackLens — HBM 적층 수율을 위한 KGD 선별
+<div align="center">
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="assets/readme/hero-dark.png"><img src="assets/readme/hero-light.png" alt="StackLens — HBM 적층 수율을 위한 KGD 선별" width="100%"></picture>
+
+</div>
 
 > 실제 웨이퍼맵 **811,457장 · 다이 14.9억 개**로 "테스트는 통과했지만 위험한 다이"를 추정하고,
 > HBM 적층 단수(8·12·16단)별로 어떤 다이를 스택에 올릴지 정한다.
