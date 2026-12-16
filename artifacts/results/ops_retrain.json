@@ -1,0 +1,1157 @@
+{
+  "label": "REAL data, ORDER-ASSUMED (lot 번호 = 도착 순서 가정)",
+  "run_id": "retrain-W4-A2000-E4",
+  "settings": {
+    "window": 4,
+    "anchor": 2000,
+    "retrain_every": 4,
+    "lots_per_batch": 250,
+    "per_batch": 150
+  },
+  "batches": [
+    {
+      "batch_id": 0,
+      "lot_no_range": [
+        30140,
+        31557
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.5177812981627461,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 3.9116640547846
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 2.553220181983373
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 1.9365762871334968
+        },
+        {
+          "name": "perf_within_auc_drop",
+          "severity": "critical",
+          "value": 0.09731729878389606
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.13702482236387836
+        }
+      ],
+      "value_realproxy": {
+        "cost": 26.70961361827213,
+        "policy_gain": 0.0362317648883429,
+        "screen_increment": 0.0024417045312786767
+      },
+      "gate": null,
+      "trained": {
+        "version": "v1",
+        "trigger": "critical_perf_alert"
+      }
+    },
+    {
+      "batch_id": 1,
+      "lot_no_range": [
+        31562,
+        32709
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.5868710033043146,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 6.100989730995258
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 2.6578177187204117
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 0.23935889542595035
+        },
+        {
+          "name": "output_hold_scrap_ratio",
+          "severity": "warn",
+          "value": 6.833333333333333
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.06793511722230983
+        }
+      ],
+      "value_realproxy": {
+        "cost": 27.27163380083188,
+        "policy_gain": 0.018404466999593194,
+        "screen_increment": 0.0003938579408809817
+      },
+      "gate": {
+        "challenger": "v1",
+        "decision": "NEEDS_HUMAN",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": true,
+            "value": 0.014675546704254638,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": true,
+            "value": 0.0004634058406441932,
+            "threshold": 0.01,
+            "detail": "전체 하락 -0.0007, 최악 제품 1000-1999 +0.0005"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": true,
+            "value": -0.0005422200678756317,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": false,
+            "value": 0.24,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      }
+    },
+    {
+      "batch_id": 2,
+      "lot_no_range": [
+        32720,
+        33944
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.5421978479917728,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 6.100989730995258
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 1.8986200164892344
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 0.3434477079059476
+        },
+        {
+          "name": "output_hold_scrap_ratio",
+          "severity": "warn",
+          "value": 4.166666666666666
+        },
+        {
+          "name": "perf_within_auc_drop",
+          "severity": "critical",
+          "value": 0.0564750123396649
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.11260827253485162
+        }
+      ],
+      "value_realproxy": {
+        "cost": 27.08009711895429,
+        "policy_gain": 0.02362257716097016,
+        "screen_increment": 0.0009081589293707948
+      },
+      "gate": null,
+      "trained": {
+        "version": "v2",
+        "trigger": "critical_perf_alert"
+      }
+    },
+    {
+      "batch_id": 3,
+      "lot_no_range": [
+        33951,
+        35184
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.5404018139964116,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 3.926089234856032
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 2.698789021141797
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 2.1572406894069305
+        },
+        {
+          "name": "perf_within_auc_drop",
+          "severity": "critical",
+          "value": 0.0924437201192666
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.11440430653021283
+        }
+      ],
+      "value_realproxy": {
+        "cost": 26.446170971928648,
+        "policy_gain": 0.04670103053551011,
+        "screen_increment": 0.0028443765662992115
+      },
+      "gate": {
+        "challenger": "v2",
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": true,
+            "value": 0.06316055352976913,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": true,
+            "value": 0.0008450703057102382,
+            "threshold": 0.01,
+            "detail": "전체 하락 -0.0025, 최악 제품 >=2000 +0.0008"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.0014551703567586838,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": true,
+            "value": 0.06,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      },
+      "trained": {
+        "version": "v3",
+        "trigger": "critical_perf_alert"
+      }
+    },
+    {
+      "batch_id": 4,
+      "lot_no_range": [
+        35185,
+        36418
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.5062514008527642,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 4.906979771370015
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 1.452321846429108
+        },
+        {
+          "name": "perf_within_auc_drop",
+          "severity": "critical",
+          "value": 0.09338183520819154
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.14855471967386025
+        }
+      ],
+      "value_realproxy": {
+        "cost": 26.818127437942888,
+        "policy_gain": 0.03261887090388926,
+        "screen_increment": 0.0027162433970130406
+      },
+      "gate": {
+        "challenger": "v3",
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": false,
+            "value": -0.027217132901071417,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": false,
+            "value": 0.010918056893377437,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0036, 최악 제품 500-999 +0.0109"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.0007338959025915415,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": true,
+            "value": 0.05333333333333334,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      },
+      "trained": {
+        "version": "v4",
+        "trigger": "critical_perf_alert"
+      }
+    },
+    {
+      "batch_id": 5,
+      "lot_no_range": [
+        36422,
+        37675
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.5942929276955622,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 3.8451821555596686
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 2.5565659294905805
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 1.6790306733868117
+        },
+        {
+          "name": "output_hold_scrap_ratio",
+          "severity": "warn",
+          "value": 3.0
+        },
+        {
+          "name": "perf_within_auc_drop",
+          "severity": "critical",
+          "value": 0.03320644858061428
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.06051319283106227
+        }
+      ],
+      "value_realproxy": {
+        "cost": 26.77017736263262,
+        "policy_gain": 0.03368208485705826,
+        "screen_increment": 0.002205139669020806
+      },
+      "gate": {
+        "challenger": "v4",
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": false,
+            "value": -0.0211040365130426,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": false,
+            "value": 0.014787685247890203,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0043, 최악 제품 500-999 +0.0148"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.0011171627009014529,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": false,
+            "value": 0.12666666666666668,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      },
+      "trained": {
+        "version": "v5",
+        "trigger": "critical_perf_alert"
+      }
+    },
+    {
+      "batch_id": 6,
+      "lot_no_range": [
+        37691,
+        39065
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.5103287621289911,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 3.848628381289967
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 2.7952564069417054
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 4.490905597287242
+        },
+        {
+          "name": "perf_within_auc_drop",
+          "severity": "critical",
+          "value": 0.10670328089839898
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.14447735839763332
+        }
+      ],
+      "value_realproxy": {
+        "cost": 26.651737768211778,
+        "policy_gain": 0.03860998780858982,
+        "screen_increment": 0.002469710367073663
+      },
+      "gate": {
+        "challenger": "v5",
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": false,
+            "value": -0.05196855082450452,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": false,
+            "value": 0.014544155503709466,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0052, 최악 제품 500-999 +0.0145"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.00021226494881498859,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      },
+      "trained": {
+        "version": "v6",
+        "trigger": "critical_perf_alert"
+      }
+    },
+    {
+      "batch_id": 7,
+      "lot_no_range": [
+        39066,
+        40401
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.5516321680487563,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 6.100989730995258
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 1.5688705298692216
+        },
+        {
+          "name": "perf_within_auc_drop",
+          "severity": "critical",
+          "value": 0.047040692282681484
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.1031739524778682
+        }
+      ],
+      "value_realproxy": {
+        "cost": 27.04032605569189,
+        "policy_gain": 0.024801841497612553,
+        "screen_increment": 0.0009038437948201139
+      },
+      "gate": {
+        "challenger": "v6",
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": true,
+            "value": 0.016926827411701484,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": true,
+            "value": 0.00553810043818781,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0009, 최악 제품 1000-1999 +0.0055"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.0002792858721591962,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": true,
+            "value": 0.04,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      },
+      "trained": {
+        "version": "v7",
+        "trigger": "critical_perf_alert"
+      }
+    },
+    {
+      "batch_id": 8,
+      "lot_no_range": [
+        40402,
+        41519
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.6140532167614201,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 6.100989730995258
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 0.6767202603887856
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 0.30561840578867894
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.04075290376520435
+        }
+      ],
+      "value_realproxy": {
+        "cost": 27.326891759151806,
+        "policy_gain": 0.014349794788150128,
+        "screen_increment": -0.0008903069626502447
+      },
+      "gate": {
+        "challenger": "v7",
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": false,
+            "value": -0.005582145907664371,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": true,
+            "value": 0.008698782133329641,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0033, 최악 제품 1000-1999 +0.0087"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": true,
+            "value": -0.0012465779416451772,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": true,
+            "value": 0.006666666666666667,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      }
+    },
+    {
+      "batch_id": 9,
+      "lot_no_range": [
+        41526,
+        42647
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.6186307098775371,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 1.7772914321346556
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 1.3969118144202677
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 2.0979306555202903
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.03617541064908736
+        }
+      ],
+      "value_realproxy": {
+        "cost": 26.859596231634573,
+        "policy_gain": 0.031558302157194906,
+        "screen_increment": 0.0010017147174288255
+      },
+      "gate": null
+    },
+    {
+      "batch_id": 10,
+      "lot_no_range": [
+        42648,
+        43929
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.6126194864992489,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 3.883514461982465
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 2.657455225329384
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 2.210512586685433
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.04218663402737555
+        }
+      ],
+      "value_realproxy": {
+        "cost": 27.492459989883997,
+        "policy_gain": 0.007917791195752089,
+        "screen_increment": -0.0013189087023406376
+      },
+      "gate": null
+    },
+    {
+      "batch_id": 11,
+      "lot_no_range": [
+        43932,
+        45127
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.6206274659231964,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 3.917700956980223
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 2.29818010894133
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 1.5369141005406493
+        },
+        {
+          "name": "perf_raw_auc_gap",
+          "severity": "info",
+          "value": 0.03417865460342806
+        }
+      ],
+      "value_realproxy": {
+        "cost": 27.340988932603988,
+        "policy_gain": 0.01488319735587762,
+        "screen_increment": -0.00040002970050134756
+      },
+      "gate": null,
+      "trained": {
+        "version": "v8",
+        "trigger": "schedule"
+      }
+    },
+    {
+      "batch_id": 12,
+      "lot_no_range": [
+        45130,
+        46455
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.6441351443027632,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 4.297524826104725
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 0.23177140437801946
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 0.7304853305147925
+        }
+      ],
+      "value_realproxy": {
+        "cost": 27.16731894148317,
+        "policy_gain": 0.01967415668016126,
+        "screen_increment": 0.0006279667868194228
+      },
+      "gate": {
+        "challenger": "v8",
+        "decision": "REJECT",
+        "checks": [
+          {
+            "name": "G1_future_gain",
+            "passed": false,
+            "value": 0.0017200773262552316,
+            "threshold": 0.005,
+            "detail": "다음 배치(그림자)"
+          },
+          {
+            "name": "G2_no_regression",
+            "passed": false,
+            "value": 0.013180758938945325,
+            "threshold": 0.01,
+            "detail": "전체 하락 +0.0061, 최악 제품 500-999 +0.0132"
+          },
+          {
+            "name": "G3_no_leak",
+            "passed": true,
+            "value": 0.0,
+            "threshold": 1e-09,
+            "detail": ""
+          },
+          {
+            "name": "G5_cost",
+            "passed": false,
+            "value": 0.0010594084282438132,
+            "threshold": 0.0,
+            "detail": "REAL-proxy"
+          },
+          {
+            "name": "G4_decision_flips",
+            "passed": false,
+            "value": 0.13333333333333333,
+            "threshold": 0.1,
+            "detail": "넘으면 사람 승인"
+          }
+        ]
+      }
+    },
+    {
+      "batch_id": 13,
+      "lot_no_range": [
+        46462,
+        47541
+      ],
+      "champion": "v0",
+      "within_wafer_auc": 0.6367276926601998,
+      "alerts": [
+        {
+          "name": "input_product_mix_psi",
+          "severity": "info",
+          "value": 3.9040214298737395
+        },
+        {
+          "name": "input_fail_rate_psi",
+          "severity": "warn",
+          "value": 3.522152826157481
+        },
+        {
+          "name": "input_edge_fail_psi",
+          "severity": "warn",
+          "value": 1.7069753890193162
+        }
+      ],
+      "value_realproxy": {
+        "cost": 27.235898298969914,
+        "policy_gain": 0.017829654995626942,
+        "screen_increment": -0.0001922122033672924
+      },
+      "gate": null
+    }
+  ],
+  "registry_history": [
+    {
+      "event": "register",
+      "version": "v0",
+      "at_batch": null,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "promote",
+      "version": "v0",
+      "at_batch": null,
+      "reason": "워밍업 구간으로 학습한 초기 챔피언",
+      "previous": null
+    },
+    {
+      "event": "register",
+      "version": "v1",
+      "at_batch": 0,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v1",
+      "at_batch": 1,
+      "reason": "판정 변화가 커서 사람 승인 필요 — 재생에서는 보류"
+    },
+    {
+      "event": "register",
+      "version": "v2",
+      "at_batch": 2,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v2",
+      "at_batch": 3,
+      "reason": "게이트 기각: G5_cost"
+    },
+    {
+      "event": "register",
+      "version": "v3",
+      "at_batch": 3,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v3",
+      "at_batch": 4,
+      "reason": "게이트 기각: G1_future_gain,G2_no_regression,G5_cost"
+    },
+    {
+      "event": "register",
+      "version": "v4",
+      "at_batch": 4,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v4",
+      "at_batch": 5,
+      "reason": "게이트 기각: G1_future_gain,G2_no_regression,G5_cost,G4_decision_flips"
+    },
+    {
+      "event": "register",
+      "version": "v5",
+      "at_batch": 5,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v5",
+      "at_batch": 6,
+      "reason": "게이트 기각: G1_future_gain,G2_no_regression,G5_cost"
+    },
+    {
+      "event": "register",
+      "version": "v6",
+      "at_batch": 6,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v6",
+      "at_batch": 7,
+      "reason": "게이트 기각: G5_cost"
+    },
+    {
+      "event": "register",
+      "version": "v7",
+      "at_batch": 7,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v7",
+      "at_batch": 8,
+      "reason": "게이트 기각: G1_future_gain"
+    },
+    {
+      "event": "register",
+      "version": "v8",
+      "at_batch": 11,
+      "reason": "학습 완료"
+    },
+    {
+      "event": "reject",
+      "version": "v8",
+      "at_batch": 12,
+      "reason": "게이트 기각: G1_future_gain,G2_no_regression,G5_cost,G4_decision_flips"
+    },
+    {
+      "event": "rollback",
+      "version": "v0",
+      "at_batch": 14,
+      "reason": "재현성 확인을 위한 롤백",
+      "previous": "v0"
+    }
+  ],
+  "final_champion_before_rollback": "v0",
+  "rollback_reproduction": {
+    "o2_v0_batch0_digest": "6057dca6e978cfe42f3a784881095d5e",
+    "after_rollback_digest": "6057dca6e978cfe42f3a784881095d5e",
+    "identical": true
+  },
+  "e2": {
+    "per_batch": [
+      {
+        "batch_id": 0,
+        "champion": "v0",
+        "static_v0": 0.5177812981627461,
+        "managed": 0.5177812981627461
+      },
+      {
+        "batch_id": 1,
+        "champion": "v0",
+        "static_v0": 0.5868710033043146,
+        "managed": 0.5868710033043146
+      },
+      {
+        "batch_id": 2,
+        "champion": "v0",
+        "static_v0": 0.5421978479917728,
+        "managed": 0.5421978479917728
+      },
+      {
+        "batch_id": 3,
+        "champion": "v0",
+        "static_v0": 0.5404018139964116,
+        "managed": 0.5404018139964116
+      },
+      {
+        "batch_id": 4,
+        "champion": "v0",
+        "static_v0": 0.5062514008527642,
+        "managed": 0.5062514008527642
+      },
+      {
+        "batch_id": 5,
+        "champion": "v0",
+        "static_v0": 0.5942929276955622,
+        "managed": 0.5942929276955622
+      },
+      {
+        "batch_id": 6,
+        "champion": "v0",
+        "static_v0": 0.5103287621289911,
+        "managed": 0.5103287621289911
+      },
+      {
+        "batch_id": 7,
+        "champion": "v0",
+        "static_v0": 0.5516321680487563,
+        "managed": 0.5516321680487563
+      },
+      {
+        "batch_id": 8,
+        "champion": "v0",
+        "static_v0": 0.6140532167614201,
+        "managed": 0.6140532167614201
+      },
+      {
+        "batch_id": 9,
+        "champion": "v0",
+        "static_v0": 0.6186307098775371,
+        "managed": 0.6186307098775371
+      },
+      {
+        "batch_id": 10,
+        "champion": "v0",
+        "static_v0": 0.6126194864992489,
+        "managed": 0.6126194864992489
+      },
+      {
+        "batch_id": 11,
+        "champion": "v0",
+        "static_v0": 0.6206274659231964,
+        "managed": 0.6206274659231964
+      },
+      {
+        "batch_id": 12,
+        "champion": "v0",
+        "static_v0": 0.6441351443027632,
+        "managed": 0.6441351443027632
+      },
+      {
+        "batch_id": 13,
+        "champion": "v0",
+        "static_v0": 0.6367276926601998,
+        "managed": 0.6367276926601998
+      }
+    ],
+    "mean_static_v0": 0.5783250670146918,
+    "mean_managed": 0.5783250670146918
+  },
+  "e3": {
+    "batches_input_alert": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13
+    ],
+    "batches_perf_alert": [
+      0,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+    ],
+    "input_alert_precision": 0.5,
+    "input_alert_recall": 1.0
+  },
+  "elapsed_s": 220.4
+}
