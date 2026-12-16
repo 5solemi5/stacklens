@@ -10,7 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -e ".[dev,advisor]" streamlit altair
+      - run: pip install -e ".[dev,advisor,api]" streamlit altair
       - name: lint
         run: ruff check . && ruff format --check .
       - name: test (원본 데이터 없이 도는 테스트만)

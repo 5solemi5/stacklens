@@ -1,0 +1,29 @@
+{
+  "version": "v0",
+  "parent": null,
+  "feature_version": "spatial-crossmask-k10",
+  "rules_version": "adr0003-28fa4c7a",
+  "train_role": "valid",
+  "train_segments": [
+    0,
+    1,
+    2
+  ],
+  "train_lot_no_range": [
+    15,
+    30135
+  ],
+  "n_train_wafers": 8000,
+  "train_sample_hash": "33bf99004b1cc06a5cae75a582e5d112",
+  "screen_fraction_q": 0.01417,
+  "risk_threshold": 0.25955463614291285,
+  "calibration": {
+    "role": "test",
+    "segments": [
+      0,
+      1,
+      2
+    ],
+    "n_wafers": 600
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "label": "REAL data, ORDER-ASSUMED (lot 번호 = 도착 순서 가정)",
+  "segment_edges_lot_no": [
+    10451,
+    19633,
+    30139,
+    40718
+  ],
+  "early_segments": [
+    0,
+    1,
+    2
+  ],
+  "late_segments": [
+    3,
+    4
+  ],
+  "sets": {
+    "train_early": {
+      "role": "valid",
+      "n_wafers": 8000,
+      "n_lots": 3841,
+      "lot_no_range": [
+        15,
+        30135
+      ],
+      "wafer_fail_rate_mean": 0.08743271116003655,
+      "n_dies": 6000346
+    },
+    "train_all": {
+      "role": "valid",
+      "n_wafers": 8000,
+      "n_lots": 5046,
+      "lot_no_range": [
+        4,
+        47535
+      ],
+      "wafer_fail_rate_mean": 0.09721861144433906,
+      "n_dies": 4388075
+    },
+    "eval_early": {
+      "role": "test",
+      "n_wafers": 3000,
+      "n_lots": 2218,
+      "lot_no_range": [
+        14,
+        30137
+      ],
+      "wafer_fail_rate_mean": 0.08701596893276428,
+      "n_dies": 7480379
+    },
+    "eval_late": {
+      "role": "test",
+      "n_wafers": 3000,
+      "n_lots": 1895,
+      "lot_no_range": [
+        30140,
+        47541
+      ],
+      "wafer_fail_rate_mean": 0.11192048967869368,
+      "n_dies": 2547520
+    }
+  },
+  "eval": {
+    "eval_early": {
+      "B1_gdbn_n8": {
+        "within_wafer_auc": 0.5749003279843687,
+        "n_wafers_within_auc": 2837,
+        "roc_auc": 0.7361720764000863,
+        "pr_auc": 0.30051928440050935,
+        "capture_top5pct": 0.11275980938322441
+      },
+      "M_early": {
+        "within_wafer_auc": 0.6544680184483671,
+        "n_wafers_within_auc": 2837,
+        "roc_auc": 0.8589978270825753,
+        "pr_auc": 0.4881219377622576,
+        "capture_top5pct": 0.22534509983498563
+      },
+      "M_all": {
+        "within_wafer_auc": 0.6533283663156423,
+        "n_wafers_within_auc": 2837,
+        "roc_auc": 0.8584973033989047,
+        "pr_auc": 0.48694126670623145,
+        "capture_top5pct": 0.224083821382782
+      }
+    },
+    "eval_late": {
+      "B1_gdbn_n8": {
+        "within_wafer_auc": 0.5406719989104704,
+        "n_wafers_within_auc": 2751,
+        "roc_auc": 0.6798925716674921,
+        "pr_auc": 0.2072059391165461,
+        "capture_top5pct": 0.07291393614020811
+      },
+      "M_early": {
+        "within_wafer_auc": 0.5783503352947486,
+        "n_wafers_within_auc": 2751,
+        "roc_auc": 0.8070549121991658,
+        "pr_auc": 0.3794491095372394,
+        "capture_top5pct": 0.15270962663650517
+      },
+      "M_all": {
+        "within_wafer_auc": 0.5867680181993582,
+        "n_wafers_within_auc": 2751,
+        "roc_auc": 0.807851842772936,
+        "pr_auc": 0.3834512692199807,
+        "capture_top5pct": 0.15295008255914053
+      }
+    }
+  },
+  "finding": {
+    "future_advantage_within_auc": 0.008417682904609647,
+    "early_model_late_minus_early_within_auc": -0.07611768315361855,
+    "gdbn_late_minus_early_within_auc": -0.03422832907389839
+  },
+  "leak_check_max_abs_pred_delta": {
+    "train_early": 0.0,
+    "train_all": 0.0
+  },
+  "elapsed_s": 274.1
+}
